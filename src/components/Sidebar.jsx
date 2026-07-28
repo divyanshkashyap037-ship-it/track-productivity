@@ -10,6 +10,10 @@ const navItems = [
   { id: 'pomodoro', label: 'Pomodoro', icon: 'ri-timer-2-line' },
   { id: 'quote', label: 'Motivation', icon: 'ri-quill-pen-line' },
   { id: 'weather', label: 'Weather', icon: 'ri-cloud-line' },
+  { id: 'journal', label: 'Journal', icon: 'ri-book-open-line' },
+  { id: 'whiteboard', label: 'Whiteboard', icon: 'ri-paint-brush-line' },
+  { id: 'calendar', label: 'Calendar', icon: 'ri-calendar-2-line' },
+  { id: 'calculator', label: 'Calculator', icon: 'ri-calculator-line' },
 ]
 
 export default function Sidebar({ activeView, onNavigate, collapsed, onToggleCollapse }) {

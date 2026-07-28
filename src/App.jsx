@@ -4,6 +4,8 @@ import Aurora from './components/Aurora'
 import Sidebar from './components/Sidebar'
 import Topbar from './components/Topbar'
 import Toast from './components/Toast'
+import ClickSpark from './components/ClickSpark'
+import StickyNotesOverlay from './components/StickyNotesOverlay'
 import Dashboard from './pages/Dashboard'
 import TodoList from './pages/TodoList'
 import Planner from './pages/Planner'
@@ -12,6 +14,10 @@ import Pomodoro from './pages/Pomodoro'
 import Motivation from './pages/Motivation'
 import Weather from './pages/Weather'
 import Habits from './pages/Habits'
+import Journal from './pages/Journal'
+import Whiteboard from './pages/Whiteboard'
+import CalendarPage from './pages/Calendar'
+import Calculator from './pages/Calculator'
 import './App.css'
 
 const viewMap = {
@@ -23,6 +29,10 @@ const viewMap = {
   quote: Motivation,
   weather: Weather,
   habits: Habits,
+  journal: Journal,
+  whiteboard: Whiteboard,
+  calendar: CalendarPage,
+  calculator: Calculator,
 }
 
 export default function App() {
@@ -50,12 +60,17 @@ export default function App() {
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
       />
-      <div className={`main-content ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+      <ClickSpark
+        className={`main-content ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}
+        sparkColor={theme === 'dark' ? '#818cf8' : '#535bfe'}
+        sparkSize={8} sparkRadius={22} sparkCount={6} duration={400}
+      >
         <Topbar />
         <div className="main-area">
           <PageComponent onBack={() => setActiveView('dashboard')} onNavigate={setActiveView} />
         </div>
-      </div>
+      </ClickSpark>
+      <StickyNotesOverlay />
       <Toast />
     </div>
   )
